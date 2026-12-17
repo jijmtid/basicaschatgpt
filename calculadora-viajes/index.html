@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f7f2">
+<title>En ruta · Calculadora de viajes</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./180.png">
+<link rel="icon" href="./192.png">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header><img src="./192.png" width="40" height="40" alt="">En ruta</header>
+<main>
+<h1>¿Cuánto cuesta tu viaje?</h1>
+<p>Calcula el combustible y el coste de tu trayecto en coche.</p>
+<div class="grid">
+<section class="inputs" aria-label="Datos del viaje">
+<div class="switch">
+<label><input name="trip" type="radio" value="1" checked><span>→ &nbsp; Solo ida</span></label>
+<label><input name="trip" type="radio" value="2"><span>⇄ &nbsp; Ida y vuelta</span></label>
+</div>
+<label>Distancia de ida<div><input id="km" inputmode="decimal" value="250">km</div></label>
+<label>Consumo medio<div><input id="rate" inputmode="decimal" value="6,5">L/100 km</div></label>
+<label>Precio del combustible<div><input id="price" inputmode="decimal" value="1,60">€/L</div></label>
+<small id="error" role="alert"></small>
+</section>
+<section class="summary" aria-label="Resultado" aria-live="polite">
+<div class="scene"><h2>Coste estimado</h2><strong id="cost">—</strong></div>
+<div class="stats">
+<div><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="3"/><circle cx="19" cy="18" r="3"/><path d="M8 6h10a3 3 0 0 1 0 6H6a3 3 0 0 0 0 6h10"/></svg>Distancia total<b id="distance"></b></div>
+<div><svg viewBox="0 0 24 24"><path d="M2 21h14M4 21V5q0-2 2-2h6q2 0 2 2v16M4 10h10m0 3h2q2 0 2 2v2a2 2 0 0 0 4 0V8l-5-5m2 3v3h3"/></svg>Combustible<b id="litres"></b></div>
+</div>
+</section>
+</div>
+<footer><span id="save"></span> <span id="offline"></span></footer>
+</main>
+</body></html>
